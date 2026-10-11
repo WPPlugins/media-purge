@@ -1,148 +1,156 @@
-=== Media Purge ===
-
+=== Media Purge – Unused Media Cleaner & Duplicate Finder ===
 Contributors: naqeeb026
 Donate link: https://getmediapurge.com/
-Tags: media, media library, unused media, cleanup, duplicates, storage, page builder, media manager, elementor
+Tags: unused images, media cleaner, media library, duplicate images, cleanup
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Find and safely remove unused media, detect duplicates, and reclaim disk space — free to use today, with advanced features planned for a future release.
+Find unused images and media, see where each file is used, move clutter to a recoverable trash, and detect duplicates. Free, no scan limits.
 
 == Description ==
 
-**Media Purge** gives you complete visibility into your WordPress media library, surfaces every file that is not used anywhere on your site, and lets you clean it up safely — without any risk of breaking live content.
+**Media Purge** is a free WordPress media cleaner that finds unused images and other media files, shows you exactly where every file is used, and lets you clean up your media library safely through a recoverable trash.
 
-Whether you have a small blog or a large WooCommerce store, media libraries accumulate hundreds of forgotten files over time. Media Purge makes it effortless to spot them, verify whether they are truly unused, and move them to a recoverable trash — not a permanent delete.
+Over time every WordPress site collects images nobody uses anymore: old product photos, replaced banners, test uploads, files left behind by deleted posts. They take up disk space and make your backups larger, and they make the media library harder to manage. Deleting them by hand is risky, because a file can look unused in the Media Library while it still appears in a page builder layout, a widget or a product gallery.
 
-**Free to use.** All core cleanup features are available at no cost — scan, review, trash, restore, export. No scan limits, no file caps. A paid upgrade tier with advanced automation features is planned for a future release; those features are clearly marked "Coming Soon" inside the plugin.
+Media Purge solves that in four steps:
 
-=== Free Features ===
+1. **Scan** – it checks post content, post meta, widgets, theme customizer settings, WooCommerce product galleries and page builder data (Elementor, Divi, WPBakery, Beaver Builder).
+2. **Review** – every file shows its size and a **Used In** list with links, so you can check a file before you remove it.
+3. **Trash** – unused files move to the plugin's own internal trash, not a permanent delete.
+4. **Restore** – trashed files stay recoverable for 30 days by default (adjustable), with one-click restore from the Recovery tab.
 
-**Smart Unused Media Scanner**
-Scans post content, post meta (featured images, WooCommerce product galleries), theme customizer options, widget areas, and all major page builder data (Elementor, Divi, WPBakery, Beaver Builder). Results show the exact file size so you know how much storage you will reclaim.
+**Free to use.** All core cleanup features are free: scan, review, trash, restore and CSV export. There are no scan limits and no file caps. A paid tier with advanced automation is planned; those features are marked "Coming Soon" inside the plugin. Core cleanup (scan → review → trash → restore) will always be free.
 
-**"Used In" Display**
-Each media item shows exactly where it is used — post title, post type, and context (e.g. Featured Image in "About Us", Elementor widget in "Home") — with a direct link to edit that post. Never accidentally delete a file that is still in use.
+= What Media Purge does =
 
-**Safe Trash Flow**
-Files are moved to an internal trash, not permanently deleted. By default they remain recoverable for 30 days. The retention window is adjustable in Settings.
+**Find unused images and media**
+Detects media files with no reference across post content, post meta (featured images, WooCommerce product galleries), widget areas, theme customizer options and supported page builders. Results show the file size, so you can see how much storage you can reclaim.
 
-**Recovery Tab**
-Browse all trashed media, restore individual files to your live library in one click, or bulk-restore. Permanently delete only when you are ready.
+**"Used In" display**
+Each media item shows where it is used, with the post title, post type and context (for example, Featured Image in "About Us" or an Elementor widget in "Home") and a direct link to edit that post.
 
-**Storage Analytics Dashboard**
-See a visual breakdown of your total media storage by file type (Images / Videos / Audio / Documents / Other) with colour-coded segments. At-a-glance stats show total media count, total unused count, total storage size, and potential savings.
+**Safe trash and recovery**
+Files go to an internal trash first. They remain recoverable for 30 days by default, and you can change the retention period in Settings. The Recovery tab lets you restore single files or bulk-restore, and you permanently delete only when you are ready (or when the retention period ends).
 
-**Duplicate Detection (View)**
-Automatically groups files that are byte-for-byte identical using MD5 hashing. See every duplicate group with its total wasted storage. One-click duplicate merge is coming in a future release.
+**Duplicate image finder (view)**
+Groups files that are byte-for-byte identical using MD5 hashing, regardless of filename, and shows the storage each duplicate group wastes. One-click duplicate merge is planned for a future release.
 
-**Type Filter & CSV Export**
-Filter unused media by file type in one click. Export the full unused media list to CSV for offline review or reporting.
+**Page builder support, free**
+Scans Elementor JSON data, Divi module meta, WPBakery shortcodes and Beaver Builder layouts in the free version, so builder images show up as in use.
 
-**Pagination & Bulk Actions**
-Handles large libraries with 30-items-per-page load-more pagination. Bulk select, bulk trash, and bulk whitelist any number of files at once.
+**WooCommerce support**
+Product featured images and product gallery images are recognised as in use.
 
 **Whitelist**
-Files can be whitelisted so the scanner never flags them again, even if no URL reference is found.
+Mark any file as "Keep" so the scanner never flags it again. Use it for files loaded by a theme or plugin the scanner does not read.
 
-**Page Builder Support (Free)**
-Deep scanning of Elementor JSON data, Divi page meta, WPBakery shortcodes, and Beaver Builder layout data.
+**Storage analytics**
+See your media storage broken down by type (images, videos, audio, documents, other), with total media count, unused count, total size and potential savings.
 
-=== Features Coming in a Future Release ===
+**Filters, bulk actions and CSV export**
+Filter unused media by file type, bulk trash or bulk whitelist many files at once, and export the unused list to CSV for review or client reporting. Large libraries load 30 items per page with load-more pagination.
 
-The following features are currently in development and will be part of a **paid upgrade tier**. They are clearly labelled "Coming Soon" inside the plugin.
+**Built for live sites**
+The scanner is read-only: it never moves, modifies or deletes anything while scanning. Scans run in the background in small batches to keep server load low. Nothing changes until you choose to trash a file. A first-run setup wizard lets you set recent-upload protection, trash retention and WooCommerce scanning.
 
-* **One-click Duplicate Merge** — keep the first copy, rewrite all references, delete the rest automatically.
-* **Scheduled Auto-Cleanup** — set a recurring schedule to automatically trash unused media older than N days, with optional email summary.
-* **Advanced Storage Analytics** — historical storage trend charts and a hosting cost estimator.
-* **Virtual Folder Organizer** — organise attachments into logical virtual folders without touching the server directory structure.
+= Coming in a future release (paid tier) =
 
-Core cleanup (scan → review → trash → restore) will always be free.
+These features are in development and are labelled "Coming Soon" inside the plugin:
 
-=== Who Is This For? ===
+* **One-click duplicate merge** – keep one copy, update references, remove the rest.
+* **Scheduled auto-cleanup** – trash unused media older than N days on a schedule, with an optional email summary.
+* **Advanced storage analytics** – storage trend history and a hosting cost estimator.
+* **Virtual folder organizer** – organise attachments into virtual folders without touching the server directory structure.
 
-- **Non-technical site owners** — the interface walks you through every step; no FTP, no command line.
-- Bloggers and content sites with years of uploaded but unreferenced media.
-- WooCommerce stores that have updated product images many times.
-- Agencies managing multiple client sites.
-- Developers who want a safe, auditable media cleanup workflow.
+= Who is it for? =
 
-=== Compatibility ===
+* Site owners who want to clean up the WordPress media library without FTP or code.
+* Bloggers and content sites with years of uploads.
+* WooCommerce stores that have replaced product images many times.
+* Agencies that manage many client sites and need a safe, auditable cleanup.
+* Developers who want to check media usage before removing files.
 
-**WordPress:** 5.8 or higher (tested up to 6.7).
-**PHP:** 7.4 or higher.
-**Multisite:** single-site installs only (multisite support is planned).
+= Compatibility =
 
-| Plugin / Theme | What is scanned |
+| Plugin / theme | What is scanned |
 |---|---|
-| **Elementor** | All image widgets, background images, and gallery elements inside Elementor JSON data |
-| **Divi Builder** (plugin or theme) | Images embedded in Divi module meta and layout data |
-| **WPBakery Page Builder** | Images referenced inside `[vc_*]` shortcode attributes |
+| **Elementor** | Image widgets, background images and gallery elements in Elementor JSON data |
+| **Divi Builder** (plugin or theme) | Images in Divi module meta and layout data |
+| **WPBakery Page Builder** | Images referenced in `[vc_*]` shortcode attributes |
 | **Beaver Builder** | Images stored in Beaver Builder layout posts |
 | **WooCommerce** | Product featured image and all product gallery images |
-| **Gutenberg / Block Editor** | Image, gallery, cover, media-text, and all core blocks that store attachment IDs |
-| **Classic Editor** | All `<img>` tags and `[gallery]` shortcodes in post content |
-| **Widgets & Theme Customizer** | Any upload URLs stored in widget options or theme mod values |
+| **Gutenberg / Block Editor** | Image, gallery, cover, media-text and core blocks that store attachment IDs |
+| **Classic Editor** | `<img>` tags and `[gallery]` shortcodes in post content |
+| **Widgets & Theme Customizer** | Upload URLs stored in widget options or theme mod values |
+
+WordPress 5.8 or higher and PHP 7.4 or higher. Single-site installs only; multisite support is planned.
+
+= Learn more =
+
+* [Website and guides](https://getmediapurge.com/)
+* [How to find unused images in WordPress](https://getmediapurge.com/find-unused-images-wordpress/)
+* [How to find and remove duplicate images in WordPress](https://getmediapurge.com/find-duplicate-images-in-wordpress/)
 
 == Installation ==
 
-1. Upload the `media-purge` folder to `/wp-content/plugins/`
-   **or** install directly via WordPress → Plugins → Add New → search "Media Purge".
-2. Activate the plugin through the **Plugins** menu.
-3. Navigate to **Media → Media Purge** in the WordPress admin sidebar.
-4. Click **Run Scan Now** to perform your first media audit.
-5. Review the results, verify "Used In" links for each file, then trash what you no longer need.
+1. In your WordPress admin, go to **Plugins → Add New**, search for "Media Purge", then click **Install Now** and **Activate**. Or upload the `media-purge` folder to `/wp-content/plugins/` and activate it from the **Plugins** menu.
+2. Go to **Media → Media Purge**.
+3. Complete the short setup wizard (recent-upload protection, trash retention, WooCommerce scanning), or skip it.
+4. Click **Run Scan Now**.
+5. Review the results, check the "Used In" links, then trash the files you no longer need. You can restore them from the **Recovery** tab during the retention period.
 
 == Frequently Asked Questions ==
 
+= How do I find unused images in WordPress? =
+Install Media Purge, go to Media → Media Purge and run a scan. It lists media files with no detected reference in your content, post meta, widgets, customizer settings or supported page builders, with the file size and a "Used In" check for each one.
+
 = Will it permanently delete my files? =
-No — not automatically, and not until you choose to. Files are moved to the plugin's internal trash first. They remain there for 30 days by default (adjustable in Settings) and can be restored at any time from the **Recovery** tab. Permanent deletion only happens when you click "Delete Permanently" yourself, or when the retention period expires.
+Not automatically, and not until you choose to. Files move to the plugin's internal trash first. They stay there for 30 days by default (adjustable in Settings) and can be restored at any time from the **Recovery** tab. Permanent deletion happens only when you click "Delete Permanently" or when the retention period ends.
 
 = Is it safe on live sites? =
-Yes. The scanner is completely read-only — it never moves, modifies, or deletes anything while scanning. Nothing changes on your site until you explicitly click a Trash button.
+The scanner is read-only. It never moves, modifies or deletes anything while scanning, and nothing changes on your site until you click a Trash button. As with any cleanup, we recommend a recent backup before you permanently delete files.
 
-= Does it work with page builders? =
-Yes. Elementor, Divi, WPBakery, and Beaver Builder are all scanned automatically. For unsupported builders, use the **Whitelist** feature to exclude files you know are in use.
+= Does the free version scan Elementor and other page builders? =
+Yes. Elementor, Divi, WPBakery and Beaver Builder are scanned in the free version. For builders the scanner does not support, use the **Whitelist** to exclude files you know are in use.
 
-= What if a file is used by a theme or plugin the scanner doesn't know about? =
-Use the **Whitelist** feature. Click "Keep" on any file in the Scanner tab to permanently exclude it from all future scan results.
+= What if a theme or plugin uses a file the scanner doesn't know about? =
+Use the **Whitelist**. Click "Keep" on any file in the Scanner tab to exclude it from all future scan results.
 
 = Does it work with WooCommerce? =
-Yes. Product featured images and image galleries are scanned via post meta inspection.
+Yes. Product featured images and product gallery images are scanned through post meta.
 
-= How does duplicate detection work? =
-Files are grouped by their MD5 hash. Byte-for-byte identical files are placed in the same duplicate group regardless of filename.
+= How does it find duplicate images? =
+Files are grouped by their MD5 hash, so byte-for-byte identical files land in the same group regardless of filename. Resized copies or edited versions are not treated as duplicates. Viewing duplicates is free today; one-click merge is planned.
 
-= Will activating the plugin affect my site's performance? =
-No. Scans run as a background async process — normal visitors are unaffected even while a scan is in progress.
+= Will the plugin slow down my site? =
+Scans run as a background process in small batches to keep server load low, so visitors should not notice a scan in progress.
 
 = Can I export the list of unused files? =
 Yes. Use the **Export CSV** button in the Scanner tab.
 
-= What happens if I deactivate the plugin? =
-Cron events are cleared immediately. Plugin database tables are left intact so your scan history and whitelist are preserved if you reactivate.
+= Does the free version have limits? =
+No artificial limits: no scan caps, no file-count restrictions and no time limits.
 
-= What happens if I uninstall the plugin? =
-Database tables and all plugin options are fully removed.
-
-= Does the free version have any limits? =
-No artificial limits. There are no scan caps, no file-count restrictions, and no time limits. All core features are fully available at no cost.
+= What happens if I deactivate or uninstall the plugin? =
+On deactivation, scheduled events are cleared and plugin tables are kept, so your scan history and whitelist are there if you reactivate. On uninstall, the plugin's database tables and options are fully removed.
 
 == Screenshots ==
 
-1. **Dashboard** — stat cards (total media, unused files, storage used, potential savings), storage breakdown by type, last-scan date, and quick action buttons.
-2. **Scanner — Pre-scan state** — clear "Start Full Scan" call-to-action with source badges showing what will be scanned.
-3. **Scanner — Results** — media rows with thumbnail, filename, file size, "Used In" post links, type filter, Export CSV, and bulk-action toolbar.
-4. **Recovery tab** — trashed files with one-click restore per file and bulk restore/delete options.
-5. **Duplicates tab** — duplicate groups showing each copy, total wasted space, and "Coming Soon" card for one-click merge.
-6. **Settings** — recent-upload protection days, trash retention days, WooCommerce toggle, and file-type exclusions.
-7. **Folders tab** — virtual folder organizer preview with "Coming Soon" card.
+1. Dashboard – total media, unused files, storage used, potential savings, storage breakdown by type and quick actions.
+2. Scanner before a scan – what will be scanned, with a clear "Start Full Scan" button.
+3. Scanner results – thumbnail, filename, file size, "Used In" links, type filter, Export CSV and bulk actions.
+4. Recovery tab – trashed files with one-click restore and bulk restore or delete.
 
 == Changelog ==
+
+= 1.4.6 =
+* Fixed: Support URL corrected from wp-media-purge to media-purge for proper WP.org forum links.
+* Fixed: Storage Analytics subtitle apostrophe display issue.
 
 = 1.4.5 =
 * Fixed: Removed storage snapshot database table, daily cron collection, and mock storage growth chart — these were infrastructure for a Coming Soon feature and should not be silently collecting data.
@@ -216,11 +224,17 @@ No artificial limits. There are no scan caps, no file-count restrictions, and no
 
 == Upgrade Notice ==
 
+= 1.4.6 =
+Fixes the support forum link and a display issue on the Storage Analytics screen.
+
+= 1.4.5 =
+Removes background storage-snapshot collection and placeholder charts. The Storage tab now shows only real scan data and your largest files.
+
+= 1.4.4 =
+Important fix: the admin screen could show only a loading spinner because of a corrupted JavaScript build. Update to restore the full interface.
+
 = 1.4.3 =
-System Status tab added. Scanner now shows a clear "No Unused Files Found" message for clean sites. Page builders correctly shown as free features.
+Adds a System Status tab and a clear "No Unused Files Found" message for clean sites. Page builders are correctly shown as free features.
 
 = 1.4.1 =
-Security and reliability improvements. Upgrade prompts and the artificial usage meter have been removed. Advanced features are now shown as "Coming Soon" previews.
-
-= 1.0.0 =
-First release. After activation run a full scan to audit your media library.
+Security and reliability improvements. Upgrade prompts and the usage meter were removed; advanced features now appear as "Coming Soon" previews.
