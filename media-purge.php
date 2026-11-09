@@ -3,14 +3,14 @@
  * Plugin Name: Media Purge
  * Plugin URI:  https://getmediapurge.com/
  * Description: Find and safely remove unused media, detect duplicates, and reclaim disk space — free to use, with advanced features planned.
- * Version:     1.4.6
+ * Version:     1.4.7
  * Author:      Naqeeb Ul Rehman
  * Author URI:  https://profiles.wordpress.org/naqeeb026/
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: media-purge
  * Domain Path: /languages
- * Tested up to:     7.0
+ * Tested up to:     7.1
  * Requires at least: 5.8
  * Requires PHP: 7.4
  *
@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * Plugin global constants.
  * Use these throughout the plugin for consistency.
  */
-define( 'WPMP_VERSION', '1.4.6' );
+define( 'WPMP_VERSION', '1.4.7' );
 define( 'WPMP_PLUGIN_FILE', __FILE__ );
 define( 'WPMP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'WPMP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -75,6 +75,10 @@ function wpmp_init() {
 	require_once WPMP_PLUGIN_DIR . 'scanner/class-wpmp-scanner.php';
 
 	WPMP_Cron::init();
+
+	// Review prompt counts successful cleanups on REST requests (is_admin() is false there).
+	require_once WPMP_PLUGIN_DIR . 'admin/class-wpmp-review-prompt.php';
+	WPMP_Review_Prompt::init();
 
 	// REST API must load on ALL requests (fetch hits frontend, not admin).
 	require_once WPMP_PLUGIN_DIR . 'admin/class-wpmp-rest-api.php';
